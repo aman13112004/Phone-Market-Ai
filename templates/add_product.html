@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Add Product{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        
+        <div class="card shadow-lg mt-5 border-0">
+            
+            <div class="card-header bg-white border-bottom border-primary pt-3 pb-2">
+                <h2 class="mb-0 text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-box-seam me-2" viewBox="0 0 16 16">
+                        <path d="M8 7.388l5.223 2.611-5.223 2.612-5.223-2.612L8 7.388zm-.584-2.822L11 3.238v1.724l-3.584 1.792L4.416 5.093v-1.724l3.001 1.501zm.584 4.887L11 8.889v1.724l-3.584 1.792L4.416 10.613v-1.724l3.001 1.501z"/>
+                        <path d="M12.923 2.158A1.5 1.5 0 0 0 11.5 2h-7A1.5 1.5 0 0 0 3.077 2.158L0 4.5v6.975l8 4.025 8-4.025V4.5l-3.077-2.342zM8 15.025L1 11.05V5.981l7 3.513 7-3.513v5.069L8 15.025z"/>
+                    </svg>
+                    Add New Product
+                </h2>
+            </div>
+            
+            <div class="card-body p-4">
+                
+                {% if error %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+
+                <form method="POST" action="{{ url_for('add_product') }}">
+                    
+                    <div class="mb-3">
+                        <label for="barcode" class="form-label fw-bold">Barcode (Unique ID)</label>
+                        <input type="text" class="form-control" id="barcode" name="barcode" value="{{ form.barcode or '' }}" required placeholder="e.g., 8901000001234">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-bold">Product Name</label>
+                        <input type="text" class="form-control" id="name" name="name" value="{{ form.name or '' }}" required placeholder="e.g., Organic Milk Carton">
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="price" class="form-label fw-bold">Price (₹)</label>
+                            <input type="number" step="0.01" class="form-control" id="price" name="price" value="{{ form.price or '0.00' }}" required placeholder="e.g., 45.50">
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="category" class="form-label fw-bold">Category</label>
+                            <input type="text" class="form-control" id="category" name="category" value="{{ form.category or '' }}" placeholder="e.g., Dairy, Produce, Bakery">
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <button type="submit" class="btn cta-btn me-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-circle-fill me-1" viewBox="0 0 16 16">
+                            <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+                        </svg>
+                        Save Product
+                    </button>
+                    
+                    <a href="{{ url_for('admin') }}" class="btn btn-outline-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-circle me-1" viewBox="0 0 16 16">
+                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                            <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+                        </svg>
+                        Cancel
+                    </a>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
